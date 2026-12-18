@@ -14,6 +14,7 @@ public class KmToMilesInput {
         //create scanner object
         Scanner sc = new Scanner(System.in);
         //declare km and get user value
+        System.out.print("Enter the km : ");
         double km = sc.nextDouble();
         //declare and initialize the miles and calculate the miles
         double miles = km / 1.6;
