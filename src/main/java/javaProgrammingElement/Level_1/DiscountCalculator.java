@@ -14,8 +14,10 @@ public class DiscountCalculator {
     public static void main(String[] args) {
         //declare and initialize course fee
         int courseFee = 125000;
+        //declare, initialize discount percentage
+        int discountPercentage = 10;
         //declare, initialize and calculate discount amount
-        int discountAmount = (10 * courseFee)/100;
+        int discountAmount = (discountPercentage * courseFee)/100;
         //declare, initialize and calculate final discounted amount
         int finalDiscounted = courseFee - discountAmount;
         //display results
