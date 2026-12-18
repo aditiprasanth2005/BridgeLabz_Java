@@ -1,4 +1,4 @@
-package javaProgrammingElement;
+package javaProgrammingElement.self_practice;
 
 /*
  * Problem: Display a welcome message.
