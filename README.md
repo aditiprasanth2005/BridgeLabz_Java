@@ -12,5 +12,5 @@ BridgeLabz Java Fellowship Practice
 | 16-12-2026 | Attended end-semester examinations. | End-semester examination |
 | 17-12-2026 | Completed the assigned Git and GitHub practice and studied Java fundamentals, including variables, data types, operators and basic program structure. | None |
 | 18-12-2026 | Completed all 16 Level 1 and 12 Level 2 Java Programming Elements programs. Compiled and successfully executed all 28 programs. | None |
-| 19-12-2026 | Completed Java Control Flow Level 1 and Level 2 programs during office hours and completed Level 3 programs at home. Also completed all Level 1 Java Arrays programs at home. | None |
-| 20-12-2026 | Completed all Level 2 Java Arrays programs and Level 1, Level 2 and Level 3 Java Methods programs at home. Pushed the completed Arrays and Methods programs to the respective GitHub feature branch. | None |
+| 19-12-2026 | Completed Java Control Flow Level 1 and Level 2 half programs during office hours and completed rest at home . Also did Level 3 programs at home.| None |
+| 20-12-2026 | Completed all Level 1 and Level 2 Java Arrays programs and Level 1 Java Methods programs at home. Pushed the completed Arrays and Methods programs to the respective GitHub feature branch. | None |
