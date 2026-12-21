@@ -5,26 +5,30 @@ import java.util.Scanner;
 /*
  * Question 6 - IllegalArgumentException
  * Input: A string
- * Output: Demonstrate invalid substring arguments
- * Hint => Set start index greater than end index.
+ * Output: Demonstrate and handle IllegalArgumentException
+ * Hint => Use substring() with starting index greater than ending index
+ *         and handle the exception using try-catch.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class IllegalArgumentDemo {
 
+    // Method to generate an exception using invalid substring indexes
     static void generateException(String text) {
-        System.out.println(text.substring(4, 2));
+
+        text.substring(5, 2);
     }
 
+    // Method to demonstrate exception handling
     static void handleException(String text) {
 
         try {
-            System.out.println(text.substring(4, 2));
+            text.substring(5, 2);
         } catch (IllegalArgumentException e) {
             System.out.println("IllegalArgumentException handled.");
         } catch (RuntimeException e) {
-            System.out.println("Runtime exception handled.");
+            System.out.println("RuntimeException handled.");
         }
     }
 
@@ -32,14 +36,19 @@ public class IllegalArgumentDemo {
 
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter text with at least 5 characters: ");
-        String text = sc.nextLine();
+        System.out.print("Enter a string with at least 6 characters: ");
+        String text = sc.next();
 
-        if (text.length() >= 5) {
-            handleException(text);
-        } else {
-            System.out.println("Please enter at least 5 characters.");
+        if (text.length() < 6) {
+            System.out.println("String must contain at least 6 characters.");
+            sc.close();
+            return;
         }
+
+        // Call the handling method with invalid substring indexes
+        handleException(text);
+
+        System.out.println("Program continues successfully.");
 
         sc.close();
     }

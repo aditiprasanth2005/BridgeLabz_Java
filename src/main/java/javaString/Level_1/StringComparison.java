@@ -3,24 +3,26 @@ package javaString.Level_1;
 import java.util.Scanner;
 
 /*
- * Question 1 - Compare Two Strings
+ * Question 1 - String Comparison
  * Input: Two strings
- * Output: Comparison using charAt() and equals()
- * Hint => Compare each character and check string lengths.
+ * Output: Compare strings using charAt() and equals()
+ * Hint => Create a method to compare two strings character by character
+ *         and verify the result using the built-in equals() method.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class StringComparison {
 
-    static boolean compareStrings(String a, String b) {
+    // Method to compare two strings using charAt()
+    static boolean compareStrings(String first, String second) {
 
-        if (a.length() != b.length()) {
+        if (first.length() != second.length()) {
             return false;
         }
 
-        for (int i = 0; i < a.length(); i++) {
-            if (a.charAt(i) != b.charAt(i)) {
+        for (int i = 0; i < first.length(); i++) {
+            if (first.charAt(i) != second.charAt(i)) {
                 return false;
             }
         }
@@ -38,11 +40,14 @@ public class StringComparison {
         System.out.print("Enter second string: ");
         String second = sc.next();
 
+        // Compare strings using user-defined and built-in methods
         boolean userResult = compareStrings(first, second);
         boolean builtInResult = first.equals(second);
 
-        System.out.println("User Method: " + userResult);
-        System.out.println("Built-in Method: " + builtInResult);
+        System.out.println("User Defined Result: " + userResult);
+        System.out.println("Built-in Result: " + builtInResult);
+
+        System.out.println("Both Results Match: " + (userResult == builtInResult));
 
         sc.close();
     }

@@ -5,24 +5,28 @@ import java.util.Scanner;
 /*
  * Question 5 - StringIndexOutOfBoundsException
  * Input: A string
- * Output: Demonstrate and handle invalid string index
- * Hint => Access an index beyond the string length.
+ * Output: Demonstrate and handle StringIndexOutOfBoundsException
+ * Hint => Access an index beyond the string length using charAt()
+ *         and handle the exception using try-catch.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class StringIndexDemo {
 
+    // Method to generate StringIndexOutOfBoundsException
     static void generateException(String text) {
+
         System.out.println(text.charAt(text.length()));
     }
 
+    // Method to demonstrate exception handling
     static void handleException(String text) {
 
         try {
             System.out.println(text.charAt(text.length()));
         } catch (StringIndexOutOfBoundsException e) {
-            System.out.println("String index exception handled.");
+            System.out.println("StringIndexOutOfBoundsException handled.");
         }
     }
 
@@ -30,11 +34,13 @@ public class StringIndexDemo {
 
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter text: ");
-        String text = sc.nextLine();
+        System.out.print("Enter a string: ");
+        String text = sc.next();
 
-        // Call generateException() separately to observe the exception.
+        // Call the handling method with an invalid string index
         handleException(text);
+
+        System.out.println("Program continues successfully.");
 
         sc.close();
     }

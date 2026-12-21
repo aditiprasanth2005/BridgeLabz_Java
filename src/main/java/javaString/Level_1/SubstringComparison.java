@@ -4,15 +4,17 @@ import java.util.Scanner;
 
 /*
  * Question 2 - Substring Comparison
- * Input: String, start index and end index
- * Output: Substring using charAt() and substring()
- * Hint => Extract characters using a loop.
+ * Input: A string, starting index and ending index
+ * Output: Substring using charAt() and built-in substring()
+ * Hint => Create a substring using charAt(), compare it with
+ *         the built-in substring() result.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class SubstringComparison {
 
+    // Method to create a substring using charAt()
     static String createSubstring(String text, int start, int end) {
 
         String result = "";
@@ -24,14 +26,15 @@ public class SubstringComparison {
         return result;
     }
 
-    static boolean compareStrings(String a, String b) {
+    // Method to compare two strings character by character
+    static boolean compareStrings(String first, String second) {
 
-        if (a.length() != b.length()) {
+        if (first.length() != second.length()) {
             return false;
         }
 
-        for (int i = 0; i < a.length(); i++) {
-            if (a.charAt(i) != b.charAt(i)) {
+        for (int i = 0; i < first.length(); i++) {
+            if (first.charAt(i) != second.charAt(i)) {
                 return false;
             }
         }
@@ -43,27 +46,30 @@ public class SubstringComparison {
 
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter text: ");
+        System.out.print("Enter a string: ");
         String text = sc.next();
 
-        System.out.print("Enter start index: ");
+        System.out.print("Enter starting index: ");
         int start = sc.nextInt();
 
-        System.out.print("Enter end index: ");
+        System.out.print("Enter ending index: ");
         int end = sc.nextInt();
 
         if (start < 0 || end > text.length() || start > end) {
             System.out.println("Invalid indexes.");
-        } else {
-
-            String userResult = createSubstring(text, start, end);
-            String builtInResult = text.substring(start, end);
-
-            System.out.println("User Substring: " + userResult);
-            System.out.println("Built-in Substring: " + builtInResult);
-            System.out.println("Equal: " +
-                    compareStrings(userResult, builtInResult));
+            sc.close();
+            return;
         }
+
+        // Generate substring using both approaches
+        String userSubstring = createSubstring(text, start, end);
+        String builtInSubstring = text.substring(start, end);
+
+        System.out.println("User Defined Substring: " + userSubstring);
+        System.out.println("Built-in Substring: " + builtInSubstring);
+
+        System.out.println("Both Results Match: "
+                + compareStrings(userSubstring, builtInSubstring));
 
         sc.close();
     }

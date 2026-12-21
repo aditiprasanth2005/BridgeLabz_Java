@@ -5,15 +5,17 @@ import java.util.Scanner;
 /*
  * Question 3 - String to Character Array
  * Input: A string
- * Output: Character arrays using user method and toCharArray()
- * Hint => Use charAt() to extract characters.
+ * Output: Character array using user-defined and built-in methods
+ * Hint => Create a character array without using toCharArray()
+ *         and compare it with the built-in toCharArray() method.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class StringToCharacterArray {
 
-    static char[] getCharacters(String text) {
+    // Method to convert a string into a character array
+    static char[] convertToCharArray(String text) {
 
         char[] characters = new char[text.length()];
 
@@ -24,14 +26,15 @@ public class StringToCharacterArray {
         return characters;
     }
 
-    static boolean compareArrays(char[] a, char[] b) {
+    // Method to compare two character arrays
+    static boolean compareArrays(char[] first, char[] second) {
 
-        if (a.length != b.length) {
+        if (first.length != second.length) {
             return false;
         }
 
-        for (int i = 0; i < a.length; i++) {
-            if (a[i] != b[i]) {
+        for (int i = 0; i < first.length; i++) {
+            if (first[i] != second[i]) {
                 return false;
             }
         }
@@ -43,14 +46,27 @@ public class StringToCharacterArray {
 
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter text: ");
+        System.out.print("Enter a string: ");
         String text = sc.next();
 
-        char[] userArray = getCharacters(text);
+        // Convert the string using both approaches
+        char[] userArray = convertToCharArray(text);
         char[] builtInArray = text.toCharArray();
 
-        System.out.println("Arrays Equal: " +
-                compareArrays(userArray, builtInArray));
+        System.out.print("User Defined Array: ");
+
+        for (int i = 0; i < userArray.length; i++) {
+            System.out.print(userArray[i] + " ");
+        }
+
+        System.out.print("\nBuilt-in Array: ");
+
+        for (int i = 0; i < builtInArray.length; i++) {
+            System.out.print(builtInArray[i] + " ");
+        }
+
+        System.out.println("\nArrays Match: "
+                + compareArrays(userArray, builtInArray));
 
         sc.close();
     }

@@ -4,20 +4,24 @@ import java.util.Scanner;
 
 /*
  * Question 7 - NumberFormatException
- * Input: A string
- * Output: Demonstrate invalid number conversion
- * Hint => Use Integer.parseInt().
+ * Input: A string containing non-numeric characters
+ * Output: Demonstrate and handle NumberFormatException
+ * Hint => Use Integer.parseInt() to convert text into an integer
+ *         and handle the exception using try-catch.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class NumberFormatDemo {
 
+    // Method to generate NumberFormatException
     static void generateException(String text) {
+
         int number = Integer.parseInt(text);
-        System.out.println(number);
+        System.out.println("Number: " + number);
     }
 
+    // Method to demonstrate exception handling
     static void handleException(String text) {
 
         try {
@@ -26,7 +30,7 @@ public class NumberFormatDemo {
         } catch (NumberFormatException e) {
             System.out.println("NumberFormatException handled.");
         } catch (RuntimeException e) {
-            System.out.println("Runtime exception handled.");
+            System.out.println("RuntimeException handled.");
         }
     }
 
@@ -34,11 +38,13 @@ public class NumberFormatDemo {
 
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter text: ");
-        String text = sc.nextLine();
+        System.out.print("Enter a text: ");
+        String text = sc.next();
 
-        // Use non-numeric input to demonstrate the exception.
+        // Call the handling method to safely convert the input
         handleException(text);
+
+        System.out.println("Program continues successfully.");
 
         sc.close();
     }
