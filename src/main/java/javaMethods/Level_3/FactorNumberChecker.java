@@ -1,24 +1,23 @@
 package javaMethods.Level_3;
 
-import java.util.Scanner;
-
 /*
  * Question 6 - Factor Number Checker
- * Input: An integer
- * Output: Factors, greatest factor, sum, product, perfect,
- * abundant, deficient and strong number status
- * Hint => Use a factors array and digit factorials.
+ * Input: A positive integer number
+ * Output: Factors, greatest factor, sum, product, product of cubes,
+ *         perfect, abundant, deficient and strong number checks
+ * Hint => Use two loops to count factors and store them in an array.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class FactorNumberChecker {
 
-    static int[] findFactors(int number) {
+    // Method to count and store all factors of a number
+    static int[] getFactors(int number) {
 
         int count = 0;
 
-        // Count the factors
+        // First loop counts the total number of factors
         for (int i = 1; i <= number; i++) {
             if (number % i == 0) {
                 count++;
@@ -28,7 +27,7 @@ public class FactorNumberChecker {
         int[] factors = new int[count];
         int index = 0;
 
-        // Store the factors
+        // Second loop stores all factors in the array
         for (int i = 1; i <= number; i++) {
             if (number % i == 0) {
                 factors[index] = i;
@@ -39,21 +38,25 @@ public class FactorNumberChecker {
         return factors;
     }
 
+    // Method to find the greatest factor
     static int findGreatestFactor(int[] factors) {
+
         return factors[factors.length - 1];
     }
 
+    // Method to calculate the sum of all factors
     static int findSum(int[] factors) {
 
         int sum = 0;
 
-        for (int i = 0; i < factors.length - 1; i++) {
+        for (int i = 0; i < factors.length; i++) {
             sum += factors[i];
         }
 
         return sum;
     }
 
+    // Method to calculate the product of all factors
     static long findProduct(int[] factors) {
 
         long product = 1;
@@ -65,6 +68,7 @@ public class FactorNumberChecker {
         return product;
     }
 
+    // Method to calculate the product of cubes of all factors
     static double findCubeProduct(int[] factors) {
 
         double product = 1;
@@ -76,40 +80,54 @@ public class FactorNumberChecker {
         return product;
     }
 
-    static boolean isPerfect(int number, int[] factors) {
-        return findSum(factors) == number;
-    }
+    // Method to calculate the sum of proper factors
+    static int findProperFactorSum(int[] factors, int number) {
 
-    static boolean isAbundant(int number, int[] factors) {
-        return findSum(factors) > number;
-    }
+        int sum = 0;
 
-    static boolean isDeficient(int number, int[] factors) {
-        return findSum(factors) < number;
-    }
-
-    static int factorial(int number) {
-
-        int factorial = 1;
-
-        for (int i = 1; i <= number; i++) {
-            factorial *= i;
+        for (int i = 0; i < factors.length; i++) {
+            if (factors[i] != number) {
+                sum += factors[i];
+            }
         }
 
-        return factorial;
+        return sum;
     }
 
+    // Method to check perfect, abundant and deficient numbers
+    static String checkFactorType(int number, int properSum) {
+
+        if (properSum == number) {
+            return "Perfect Number";
+        } else if (properSum > number) {
+            return "Abundant Number";
+        } else {
+            return "Deficient Number";
+        }
+    }
+
+    // Method to calculate the factorial of a digit
+    static int factorial(int digit) {
+
+        int fact = 1;
+
+        for (int i = 1; i <= digit; i++) {
+            fact *= i;
+        }
+
+        return fact;
+    }
+
+    // Method to check whether a number is Strong
     static boolean isStrong(int number) {
 
         int temp = number;
         int sum = 0;
 
         while (temp > 0) {
-
             int digit = temp % 10;
 
             sum += factorial(digit);
-
             temp /= 10;
         }
 
@@ -118,12 +136,11 @@ public class FactorNumberChecker {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        int number = 6;
 
-        System.out.print("Enter a number: ");
-        int number = sc.nextInt();
+        int[] factors = getFactors(number);
 
-        int[] factors = findFactors(number);
+        System.out.println("Number: " + number);
 
         System.out.print("Factors: ");
 
@@ -131,18 +148,14 @@ public class FactorNumberChecker {
             System.out.print(factors[i] + " ");
         }
 
-        System.out.println();
+        int properSum = findProperFactorSum(factors, number);
 
-        System.out.println("Greatest Factor: " + findGreatestFactor(factors));
-        System.out.println("Sum of Proper Factors: " + findSum(factors));
+        System.out.println("\nGreatest Factor: " + findGreatestFactor(factors));
+        System.out.println("Sum of Factors: " + findSum(factors));
         System.out.println("Product of Factors: " + findProduct(factors));
         System.out.println("Product of Cubes: " + findCubeProduct(factors));
 
-        System.out.println("Perfect: " + isPerfect(number, factors));
-        System.out.println("Abundant: " + isAbundant(number, factors));
-        System.out.println("Deficient: " + isDeficient(number, factors));
-        System.out.println("Strong: " + isStrong(number));
-
-        sc.close();
+        System.out.println("Number Type: " + checkFactorType(number, properSum));
+        System.out.println("Strong Number: " + isStrong(number));
     }
 }

@@ -5,37 +5,35 @@ import java.util.Scanner;
 /*
  * Question 8 - Calendar Display
  * Input: Month and year
- * Output: Calendar of the given month
- * Hint => Use Gregorian calendar algorithm.
+ * Output: Calendar for the given month and year
+ * Hint => Use month and days arrays, leap year method and Gregorian calendar algorithm.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class CalendarDisplay {
 
+    // Method to get the month name
     static String getMonthName(int month) {
 
-        String[] months = {
-                "January", "February", "March", "April",
-                "May", "June", "July", "August",
-                "September", "October", "November", "December"
-        };
+        String[] months = {"January", "February", "March", "April",
+                "May", "June", "July", "August", "September",
+                "October", "November", "December"};
 
         return months[month - 1];
     }
 
+    // Method to check whether the given year is a leap year
     static boolean isLeapYear(int year) {
 
-        return year % 400 == 0 ||
-                (year % 4 == 0 && year % 100 != 0);
+        return (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);
     }
 
+    // Method to find the number of days in the given month
     static int getDays(int month, int year) {
 
-        int[] days = {
-                31, 28, 31, 30, 31, 30,
-                31, 31, 30, 31, 30, 31
-        };
+        int[] days = {31, 28, 31, 30, 31, 30,
+                31, 31, 30, 31, 30, 31};
 
         if (month == 2 && isLeapYear(year)) {
             return 29;
@@ -44,41 +42,14 @@ public class CalendarDisplay {
         return days[month - 1];
     }
 
+    // Method to calculate the first day using Gregorian calendar algorithm
     static int getFirstDay(int month, int year) {
 
-        int y = year - (14 - month) / 12;
+        int y0 = year - (14 - month) / 12;
+        int x = y0 + y0 / 4 - y0 / 100 + y0 / 400;
+        int m0 = month + 12 * ((14 - month) / 12) - 2;
 
-        int x = y + y / 4 - y / 100 + y / 400;
-
-        int m = month + 12 * ((14 - month) / 12) - 2;
-
-        return (1 + x + (31 * m) / 12) % 7;
-    }
-
-    static void displayCalendar(int month, int year) {
-
-        int firstDay = getFirstDay(month, year);
-        int days = getDays(month, year);
-
-        System.out.println("\n" + getMonthName(month) + " " + year);
-        System.out.println("Sun Mon Tue Wed Thu Fri Sat");
-
-        // Print spaces before the first day
-        for (int i = 0; i < firstDay; i++) {
-            System.out.print("    ");
-        }
-
-        // Display dates
-        for (int day = 1; day <= days; day++) {
-
-            System.out.printf("%3d ", day);
-
-            if ((day + firstDay) % 7 == 0) {
-                System.out.println();
-            }
-        }
-
-        System.out.println();
+        return (1 + x + 31 * m0 / 12) % 7;
     }
 
     public static void main(String[] args) {
@@ -91,10 +62,30 @@ public class CalendarDisplay {
         System.out.print("Enter year: ");
         int year = sc.nextInt();
 
-        if (month >= 1 && month <= 12 && year > 0) {
-            displayCalendar(month, year);
-        } else {
-            System.out.println("Invalid input.");
+        if (month < 1 || month > 12 || year < 1) {
+            System.out.println("Invalid month or year.");
+            sc.close();
+            return;
+        }
+
+        int firstDay = getFirstDay(month, year);
+        int totalDays = getDays(month, year);
+
+        System.out.println("\n      " + getMonthName(month) + " " + year);
+        System.out.println("Sun Mon Tue Wed Thu Fri Sat");
+
+        // Print spaces before the first day of the month
+        for (int i = 0; i < firstDay; i++) {
+            System.out.print("    ");
+        }
+
+        // Print all days with proper spacing and line breaks
+        for (int day = 1; day <= totalDays; day++) {
+            System.out.printf("%3d ", day);
+
+            if ((day + firstDay) % 7 == 0) {
+                System.out.println();
+            }
         }
 
         sc.close();

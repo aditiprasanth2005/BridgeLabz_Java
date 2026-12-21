@@ -2,78 +2,64 @@ package javaMethods.Level_3;
 
 /*
  * Question 11 - Employee Bonus Calculation
- * Input: Random salary and years of service for 10 employees
- * Output: Old salary, new salary, bonus and totals
- * Hint => Use a 2D array and Math.random().
+ * Input: Random salaries and years of service of 10 employees
+ * Output: Old salary, new salary, bonus and total salary statistics
+ * Hint => Use a 2D array to store salary and years of service.
+ *         Employees with more than 5 years get 5% bonus, others get 2%.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class EmployeeBonus {
 
-    static double[][] generateEmployeeData() {
+    // Method to generate random salaries and service years
+    static int[][] generateEmployeeData() {
 
-        double[][] employees = new double[10][2];
+        int[][] employees = new int[10][2];
 
         for (int i = 0; i < 10; i++) {
-
-            // Generate a 5-digit salary
             employees[i][0] = (int) (Math.random() * 90000) + 10000;
-
-            // Generate years of service between 1 and 10
-            employees[i][1] = (int) (Math.random() * 10) + 1;
+            employees[i][1] = (int) (Math.random() * 11);
         }
 
         return employees;
     }
 
-    static double[][] calculateBonus(double[][] employees) {
+    // Method to calculate new salary and bonus for each employee
+    static double[][] calculateBonus(int[][] employees) {
 
-        double[][] results = new double[10][2];
+        double[][] result = new double[10][2];
 
         for (int i = 0; i < 10; i++) {
 
-            double salary = employees[i][0];
-            double years = employees[i][1];
+            double bonusRate = employees[i][1] > 5 ? 0.05 : 0.02;
+            double bonus = employees[i][0] * bonusRate;
 
-            double bonusRate;
-
-            if (years > 5) {
-                bonusRate = 0.05;
-            } else {
-                bonusRate = 0.02;
-            }
-
-            double bonus = salary * bonusRate;
-
-            results[i][0] = salary + bonus;
-            results[i][1] = bonus;
+            result[i][0] = employees[i][0] + bonus;
+            result[i][1] = bonus;
         }
 
-        return results;
+        return result;
     }
 
-    static void displayReport(double[][] employees, double[][] results) {
+    // Method to display employee salaries and calculate totals
+    static void displayReport(int[][] employees, double[][] result) {
 
         double oldTotal = 0;
         double newTotal = 0;
         double bonusTotal = 0;
 
-        System.out.println("Employee\tOld Salary\tYears\tNew Salary\tBonus");
+        System.out.println("ID\tYears\tOld Salary\tNew Salary\tBonus");
 
         for (int i = 0; i < 10; i++) {
 
             oldTotal += employees[i][0];
-            newTotal += results[i][0];
-            bonusTotal += results[i][1];
+            newTotal += result[i][0];
+            bonusTotal += result[i][1];
 
-            System.out.println(
-                    (i + 1) + "\t\t" +
-                            employees[i][0] + "\t\t" +
-                            employees[i][1] + "\t" +
-                            results[i][0] + "\t\t" +
-                            results[i][1]
-            );
+            System.out.println((i + 1) + "\t" + employees[i][1] + "\t"
+                    + employees[i][0] + "\t\t" + result[i][0]
+                    + "\t\t" + result[i][1]);
         }
 
         System.out.println("\nTotal Old Salary: " + oldTotal);
@@ -83,10 +69,11 @@ public class EmployeeBonus {
 
     public static void main(String[] args) {
 
-        double[][] employees = generateEmployeeData();
+        int[][] employees = generateEmployeeData();
 
-        double[][] results = calculateBonus(employees);
+        double[][] result = calculateBonus(employees);
 
-        displayReport(employees, results);
+        // Display the employee bonus report
+        displayReport(employees, result);
     }
 }

@@ -1,18 +1,17 @@
 package javaMethods.Level_3;
 
-import java.util.Scanner;
-
 /*
- * Question 4 - Palindrome and Duck Number
- * Input: An integer
- * Output: Palindrome and Duck number status
- * Hint => Reverse the digits array and compare arrays.
+ * Question 4 - Number Checker Palindrome
+ * Input: An integer number
+ * Output: Reversed digits, palindrome check and Duck number check
+ * Hint => Store digits in an array, reverse the array and compare arrays.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class NumberCheckerPalindrome {
 
+    // Method to count the digits in a number
     static int countDigits(int number) {
 
         int count = 0;
@@ -25,11 +24,12 @@ public class NumberCheckerPalindrome {
         return count;
     }
 
-    static int[] getDigits(int number) {
+    // Method to store digits in an array
+    static int[] getDigits(int number, int count) {
 
-        int[] digits = new int[countDigits(number)];
+        int[] digits = new int[count];
 
-        for (int i = digits.length - 1; i >= 0; i--) {
+        for (int i = count - 1; i >= 0; i--) {
             digits[i] = number % 10;
             number /= 10;
         }
@@ -37,17 +37,19 @@ public class NumberCheckerPalindrome {
         return digits;
     }
 
+    // Method to reverse the digits array
     static int[] reverseArray(int[] digits) {
 
-        int[] reversed = new int[digits.length];
+        int[] reverse = new int[digits.length];
 
         for (int i = 0; i < digits.length; i++) {
-            reversed[i] = digits[digits.length - 1 - i];
+            reverse[i] = digits[digits.length - 1 - i];
         }
 
-        return reversed;
+        return reverse;
     }
 
+    // Method to compare two arrays
     static boolean compareArrays(int[] first, int[] second) {
 
         if (first.length != second.length) {
@@ -63,13 +65,15 @@ public class NumberCheckerPalindrome {
         return true;
     }
 
+    // Method to check whether the number is a palindrome
     static boolean isPalindrome(int[] digits) {
 
-        int[] reversed = reverseArray(digits);
+        int[] reverse = reverseArray(digits);
 
-        return compareArrays(digits, reversed);
+        return compareArrays(digits, reverse);
     }
 
+    // Method to check whether the number is a Duck number
     static boolean isDuck(int[] digits) {
 
         for (int i = 0; i < digits.length; i++) {
@@ -83,16 +87,22 @@ public class NumberCheckerPalindrome {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        int number = 121;
 
-        System.out.print("Enter a number: ");
-        int number = sc.nextInt();
+        int count = countDigits(number);
+        int[] digits = getDigits(number, count);
 
-        int[] digits = getDigits(number);
+        int[] reverse = reverseArray(digits);
 
-        System.out.println("Palindrome: " + isPalindrome(digits));
+        System.out.println("Number: " + number);
+
+        System.out.print("Reversed Digits: ");
+
+        for (int i = 0; i < reverse.length; i++) {
+            System.out.print(reverse[i]);
+        }
+
+        System.out.println("\nPalindrome: " + isPalindrome(digits));
         System.out.println("Duck Number: " + isDuck(digits));
-
-        sc.close();
     }
 }

@@ -2,29 +2,29 @@ package javaMethods.Level_3;
 
 /*
  * Question 7 - Unique OTP Generator
- * Input: None
- * Output: Ten unique six-digit OTP numbers
- * Hint => Use Math.random() and an array.
+ * Input: Generate 10 OTP numbers
+ * Output: 10 unique six-digit OTP numbers
+ * Hint => Generate OTP using Math.random(), store them in an array
+ *         and check whether each generated OTP is unique.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class UniqueOTPGenerator {
 
+    // Method to generate a random six-digit OTP
     static int generateOTP() {
 
         return (int) (Math.random() * 900000) + 100000;
     }
 
-    static boolean areUnique(int[] otp) {
+    // Method to check whether the generated OTP is unique
+    static boolean isUnique(int[] otps, int currentIndex, int otp) {
 
-        for (int i = 0; i < otp.length; i++) {
+        for (int i = 0; i < currentIndex; i++) {
 
-            for (int j = i + 1; j < otp.length; j++) {
-
-                if (otp[i] == otp[j]) {
-                    return false;
-                }
+            if (otps[i] == otp) {
+                return false;
             }
         }
 
@@ -33,25 +33,25 @@ public class UniqueOTPGenerator {
 
     public static void main(String[] args) {
 
-        int[] otp = new int[10];
+        int[] otps = new int[10];
 
-        // Generate OTPs
-        for (int i = 0; i < otp.length; i++) {
-            otp[i] = generateOTP();
-        }
+        // Generate 10 unique OTPs and store them in the array
+        for (int i = 0; i < otps.length; i++) {
 
-        // Check uniqueness
-        while (!areUnique(otp)) {
+            int otp = generateOTP();
 
-            for (int i = 0; i < otp.length; i++) {
-                otp[i] = generateOTP();
+            while (!isUnique(otps, i, otp)) {
+                otp = generateOTP();
             }
+
+            otps[i] = otp;
         }
 
-        System.out.println("Unique OTP Numbers:");
+        // Display all generated unique OTPs
+        System.out.println("10 Unique Six-Digit OTPs:");
 
-        for (int i = 0; i < otp.length; i++) {
-            System.out.println(otp[i]);
+        for (int i = 0; i < otps.length; i++) {
+            System.out.println("OTP " + (i + 1) + ": " + otps[i]);
         }
     }
 }

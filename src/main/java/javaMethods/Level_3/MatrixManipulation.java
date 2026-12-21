@@ -1,35 +1,35 @@
 package javaMethods.Level_3;
 
-import java.util.Scanner;
-
 /*
  * Question 13 - Matrix Manipulation
- * Input: Matrix dimensions
+ * Input: Random matrices with specified rows and columns
  * Output: Addition, subtraction, multiplication, transpose,
- * determinant and inverse
- * Hint => Use 2D arrays and separate methods.
+ *         determinant and inverse of matrices
+ * Hint => Create separate methods for each matrix operation.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class MatrixManipulation {
 
-    static double[][] createRandomMatrix(int rows, int columns) {
+    // Method to generate a random matrix
+    static int[][] createMatrix(int rows, int columns) {
 
-        double[][] matrix = new double[rows][columns];
+        int[][] matrix = new int[rows][columns];
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
-                matrix[i][j] = (int) (Math.random() * 10);
+                matrix[i][j] = (int) (Math.random() * 9) + 1;
             }
         }
 
         return matrix;
     }
 
-    static double[][] addMatrices(double[][] a, double[][] b) {
+    // Method to add two matrices
+    static int[][] addMatrices(int[][] a, int[][] b) {
 
-        double[][] result = new double[a.length][a[0].length];
+        int[][] result = new int[a.length][a[0].length];
 
         for (int i = 0; i < a.length; i++) {
             for (int j = 0; j < a[0].length; j++) {
@@ -40,9 +40,10 @@ public class MatrixManipulation {
         return result;
     }
 
-    static double[][] subtractMatrices(double[][] a, double[][] b) {
+    // Method to subtract two matrices
+    static int[][] subtractMatrices(int[][] a, int[][] b) {
 
-        double[][] result = new double[a.length][a[0].length];
+        int[][] result = new int[a.length][a[0].length];
 
         for (int i = 0; i < a.length; i++) {
             for (int j = 0; j < a[0].length; j++) {
@@ -53,15 +54,14 @@ public class MatrixManipulation {
         return result;
     }
 
-    static double[][] multiplyMatrices(double[][] a, double[][] b) {
+    // Method to multiply two matrices
+    static int[][] multiplyMatrices(int[][] a, int[][] b) {
 
-        double[][] result = new double[a.length][b[0].length];
+        int[][] result = new int[a.length][b[0].length];
 
         for (int i = 0; i < a.length; i++) {
-
             for (int j = 0; j < b[0].length; j++) {
-
-                for (int k = 0; k < b.length; k++) {
+                for (int k = 0; k < a[0].length; k++) {
                     result[i][j] += a[i][k] * b[k][j];
                 }
             }
@@ -70,144 +70,126 @@ public class MatrixManipulation {
         return result;
     }
 
-    static double[][] transpose(double[][] matrix) {
+    // Method to find the transpose of a matrix
+    static int[][] transposeMatrix(int[][] matrix) {
 
-        double[][] result = new double[matrix[0].length][matrix.length];
+        int[][] transpose = new int[matrix[0].length][matrix.length];
 
         for (int i = 0; i < matrix.length; i++) {
             for (int j = 0; j < matrix[0].length; j++) {
-                result[j][i] = matrix[i][j];
+                transpose[j][i] = matrix[i][j];
             }
         }
 
-        return result;
+        return transpose;
     }
 
-    static double determinant2x2(double[][] matrix) {
+    // Method to calculate determinant of a 2x2 matrix
+    static int determinant2x2(int[][] matrix) {
 
-        return matrix[0][0] * matrix[1][1] -
-                matrix[0][1] * matrix[1][0];
+        return matrix[0][0] * matrix[1][1]
+                - matrix[0][1] * matrix[1][0];
     }
 
-    static double determinant3x3(double[][] matrix) {
+    // Method to calculate determinant of a 3x3 matrix
+    static int determinant3x3(int[][] matrix) {
 
-        return matrix[0][0] *
-                (matrix[1][1] * matrix[2][2] -
-                        matrix[1][2] * matrix[2][1])
-
-                - matrix[0][1] *
-                (matrix[1][0] * matrix[2][2] -
-                        matrix[1][2] * matrix[2][0])
-
-                + matrix[0][2] *
-                (matrix[1][0] * matrix[2][1] -
-                        matrix[1][1] * matrix[2][0]);
+        return matrix[0][0] * (matrix[1][1] * matrix[2][2]
+                - matrix[1][2] * matrix[2][1])
+                - matrix[0][1] * (matrix[1][0] * matrix[2][2]
+                - matrix[1][2] * matrix[2][0])
+                + matrix[0][2] * (matrix[1][0] * matrix[2][1]
+                - matrix[1][1] * matrix[2][0]);
     }
 
-    static double[][] inverse2x2(double[][] matrix) {
+    // Method to calculate inverse of a 2x2 matrix
+    static double[][] inverse2x2(int[][] matrix) {
 
-        double determinant = determinant2x2(matrix);
+        int determinant = determinant2x2(matrix);
 
         if (determinant == 0) {
-            return new double[0][0];
+            return null;
         }
 
-        double[][] result = new double[2][2];
+        double[][] inverse = new double[2][2];
 
-        result[0][0] = matrix[1][1] / determinant;
-        result[0][1] = -matrix[0][1] / determinant;
-        result[1][0] = -matrix[1][0] / determinant;
-        result[1][1] = matrix[0][0] / determinant;
-
-        return result;
-    }
-
-    static double[][] inverse3x3(double[][] matrix) {
-
-        double determinant = determinant3x3(matrix);
-
-        if (determinant == 0) {
-            return new double[0][0];
-        }
-
-        double[][] inverse = new double[3][3];
-
-        inverse[0][0] =
-                (matrix[1][1] * matrix[2][2] -
-                        matrix[1][2] * matrix[2][1]) / determinant;
-
-        inverse[0][1] =
-                (matrix[0][2] * matrix[2][1] -
-                        matrix[0][1] * matrix[2][2]) / determinant;
-
-        inverse[0][2] =
-                (matrix[0][1] * matrix[1][2] -
-                        matrix[0][2] * matrix[1][1]) / determinant;
-
-        inverse[1][0] =
-                (matrix[1][2] * matrix[2][0] -
-                        matrix[1][0] * matrix[2][2]) / determinant;
-
-        inverse[1][1] =
-                (matrix[0][0] * matrix[2][2] -
-                        matrix[0][2] * matrix[2][0]) / determinant;
-
-        inverse[1][2] =
-                (matrix[0][2] * matrix[1][0] -
-                        matrix[0][0] * matrix[1][2]) / determinant;
-
-        inverse[2][0] =
-                (matrix[1][0] * matrix[2][1] -
-                        matrix[1][1] * matrix[2][0]) / determinant;
-
-        inverse[2][1] =
-                (matrix[0][1] * matrix[2][0] -
-                        matrix[0][0] * matrix[2][1]) / determinant;
-
-        inverse[2][2] =
-                (matrix[0][0] * matrix[1][1] -
-                        matrix[0][1] * matrix[1][0]) / determinant;
+        inverse[0][0] = (double) matrix[1][1] / determinant;
+        inverse[0][1] = (double) -matrix[0][1] / determinant;
+        inverse[1][0] = (double) -matrix[1][0] / determinant;
+        inverse[1][1] = (double) matrix[0][0] / determinant;
 
         return inverse;
     }
 
-    static void displayMatrix(double[][] matrix) {
+    // Method to calculate inverse of a 3x3 matrix
+    static double[][] inverse3x3(int[][] matrix) {
 
-        if (matrix.length == 0) {
-            System.out.println("Inverse does not exist.");
-            return;
+        int determinant = determinant3x3(matrix);
+
+        if (determinant == 0) {
+            return null;
         }
 
+        double[][] inverse = new double[3][3];
+
+        inverse[0][0] = (double) (matrix[1][1] * matrix[2][2]
+                - matrix[1][2] * matrix[2][1]) / determinant;
+
+        inverse[0][1] = (double) (matrix[0][2] * matrix[2][1]
+                - matrix[0][1] * matrix[2][2]) / determinant;
+
+        inverse[0][2] = (double) (matrix[0][1] * matrix[1][2]
+                - matrix[0][2] * matrix[1][1]) / determinant;
+
+        inverse[1][0] = (double) (matrix[1][2] * matrix[2][0]
+                - matrix[1][0] * matrix[2][2]) / determinant;
+
+        inverse[1][1] = (double) (matrix[0][0] * matrix[2][2]
+                - matrix[0][2] * matrix[2][0]) / determinant;
+
+        inverse[1][2] = (double) (matrix[0][2] * matrix[1][0]
+                - matrix[0][0] * matrix[1][2]) / determinant;
+
+        inverse[2][0] = (double) (matrix[1][0] * matrix[2][1]
+                - matrix[1][1] * matrix[2][0]) / determinant;
+
+        inverse[2][1] = (double) (matrix[0][1] * matrix[2][0]
+                - matrix[0][0] * matrix[2][1]) / determinant;
+
+        inverse[2][2] = (double) (matrix[0][0] * matrix[1][1]
+                - matrix[0][1] * matrix[1][0]) / determinant;
+
+        return inverse;
+    }
+
+    // Method to display an integer matrix
+    static void displayMatrix(int[][] matrix) {
+
         for (int i = 0; i < matrix.length; i++) {
-
-            for (int j = 0; j < matrix[i].length; j++) {
-                System.out.printf("%8.2f", matrix[i][j]);
+            for (int j = 0; j < matrix[0].length; j++) {
+                System.out.print(matrix[i][j] + "\t");
             }
+            System.out.println();
+        }
+    }
 
+    // Method to display a double matrix
+    static void displayDoubleMatrix(double[][] matrix) {
+
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = 0; j < matrix[0].length; j++) {
+                System.out.printf("%.2f\t", matrix[i][j]);
+            }
             System.out.println();
         }
     }
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        int[][] a = createMatrix(2, 2);
+        int[][] b = createMatrix(2, 2);
 
-        System.out.print("Enter rows: ");
-        int rows = sc.nextInt();
-
-        System.out.print("Enter columns: ");
-        int columns = sc.nextInt();
-
-        if (rows <= 0 || columns <= 0) {
-            System.out.println("Invalid dimensions.");
-            sc.close();
-            return;
-        }
-
-        double[][] a = createRandomMatrix(rows, columns);
-        double[][] b = createRandomMatrix(rows, columns);
-
-        System.out.println("\nMatrix A:");
+        System.out.println("Matrix A:");
         displayMatrix(a);
 
         System.out.println("\nMatrix B:");
@@ -219,36 +201,39 @@ public class MatrixManipulation {
         System.out.println("\nSubtraction:");
         displayMatrix(subtractMatrices(a, b));
 
-        System.out.println("\nTranspose of A:");
-        displayMatrix(transpose(a));
+        System.out.println("\nMultiplication:");
+        displayMatrix(multiplyMatrices(a, b));
 
-        // Multiplication requires compatible dimensions
-        if (columns == rows) {
-            System.out.println("\nMultiplication:");
-            displayMatrix(multiplyMatrices(a, b));
+        System.out.println("\nTranspose of Matrix A:");
+        displayMatrix(transposeMatrix(a));
+
+        // Display determinant and inverse for the 2x2 matrix
+        System.out.println("\nDeterminant of A: " + determinant2x2(a));
+
+        double[][] inverse = inverse2x2(a);
+
+        if (inverse == null) {
+            System.out.println("Inverse does not exist.");
         } else {
-            System.out.println("\nMultiplication not possible for these dimensions.");
+            System.out.println("\nInverse of A:");
+            displayDoubleMatrix(inverse);
         }
 
-        // Determinant and inverse are supported for square 2x2 and 3x3 matrices
-        if (rows == columns && rows == 2) {
+        // Generate a 3x3 matrix to demonstrate 3x3 determinant and inverse
+        int[][] c = createMatrix(3, 3);
 
-            System.out.println("\nDeterminant of A: " + determinant2x2(a));
+        System.out.println("\n3x3 Matrix:");
+        displayMatrix(c);
 
-            System.out.println("\nInverse of A:");
-            displayMatrix(inverse2x2(a));
+        System.out.println("\nDeterminant of 3x3 Matrix: " + determinant3x3(c));
 
-        } else if (rows == columns && rows == 3) {
+        double[][] inverse3 = inverse3x3(c);
 
-            System.out.println("\nDeterminant of A: " + determinant3x3(a));
-
-            System.out.println("\nInverse of A:");
-            displayMatrix(inverse3x3(a));
-
+        if (inverse3 == null) {
+            System.out.println("Inverse does not exist.");
         } else {
-            System.out.println("\nDeterminant and inverse supported here only for 2x2 and 3x3.");
+            System.out.println("\nInverse of 3x3 Matrix:");
+            displayDoubleMatrix(inverse3);
         }
-
-        sc.close();
     }
 }

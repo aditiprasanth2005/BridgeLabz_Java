@@ -1,18 +1,17 @@
 package javaMethods.Level_3;
 
-import java.util.Scanner;
-
 /*
- * Question 3 - Digit Sum, Square Sum and Frequency
- * Input: An integer
- * Output: Sum, square sum, Harshad status and digit frequency
- * Hint => Use a digits array and a 2D frequency array.
+ * Question 3 - Number Checker Frequency
+ * Input: An integer number
+ * Output: Sum of digits, sum of squares, Harshad check and digit frequency
+ * Hint => Use a digits array and a 2D array to store digit frequencies.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class NumberCheckerFrequency {
 
+    // Method to count the number of digits
     static int countDigits(int number) {
 
         int count = 0;
@@ -25,11 +24,12 @@ public class NumberCheckerFrequency {
         return count;
     }
 
-    static int[] getDigits(int number) {
+    // Method to store digits in an array
+    static int[] getDigits(int number, int count) {
 
-        int[] digits = new int[countDigits(number)];
+        int[] digits = new int[count];
 
-        for (int i = digits.length - 1; i >= 0; i--) {
+        for (int i = count - 1; i >= 0; i--) {
             digits[i] = number % 10;
             number /= 10;
         }
@@ -37,7 +37,8 @@ public class NumberCheckerFrequency {
         return digits;
     }
 
-    static int findSum(int[] digits) {
+    // Method to calculate the sum of digits
+    static int findDigitSum(int[] digits) {
 
         int sum = 0;
 
@@ -48,6 +49,7 @@ public class NumberCheckerFrequency {
         return sum;
     }
 
+    // Method to calculate the sum of squares of digits
     static double findSquareSum(int[] digits) {
 
         double sum = 0;
@@ -59,21 +61,25 @@ public class NumberCheckerFrequency {
         return sum;
     }
 
+    // Method to check whether the number is a Harshad number
     static boolean isHarshad(int number, int[] digits) {
 
-        int sum = findSum(digits);
+        int sum = findDigitSum(digits);
 
         return sum != 0 && number % sum == 0;
     }
 
+    // Method to calculate the frequency of each digit
     static int[][] findFrequency(int[] digits) {
 
         int[][] frequency = new int[10][2];
 
+        // Initialize the first column with digits from 0 to 9
         for (int i = 0; i < 10; i++) {
             frequency[i][0] = i;
         }
 
+        // Count how many times each digit occurs
         for (int i = 0; i < digits.length; i++) {
             frequency[digits[i]][1]++;
         }
@@ -83,27 +89,27 @@ public class NumberCheckerFrequency {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        int number = 21;
 
-        System.out.print("Enter a number: ");
-        int number = sc.nextInt();
+        int count = countDigits(number);
+        int[] digits = getDigits(number, count);
 
-        int[] digits = getDigits(number);
-
-        System.out.println("Sum of Digits: " + findSum(digits));
-        System.out.println("Sum of Squares: " + findSquareSum(digits));
-        System.out.println("Harshad Number: " + isHarshad(number, digits));
+        int sum = findDigitSum(digits);
+        double squareSum = findSquareSum(digits);
 
         int[][] frequency = findFrequency(digits);
 
-        System.out.println("Digit Frequency:");
+        System.out.println("Number: " + number);
+        System.out.println("Sum of Digits: " + sum);
+        System.out.println("Sum of Squares: " + squareSum);
+        System.out.println("Harshad Number: " + isHarshad(number, digits));
+
+        System.out.println("\nDigit\tFrequency");
 
         for (int i = 0; i < 10; i++) {
             if (frequency[i][1] > 0) {
-                System.out.println(frequency[i][0] + " : " + frequency[i][1]);
+                System.out.println(frequency[i][0] + "\t" + frequency[i][1]);
             }
         }
-
-        sc.close();
     }
 }

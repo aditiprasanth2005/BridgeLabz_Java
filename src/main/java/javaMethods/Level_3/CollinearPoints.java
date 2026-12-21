@@ -4,37 +4,45 @@ import java.util.Scanner;
 
 /*
  * Question 10 - Collinear Points
- * Input: Coordinates of three points
- * Output: Collinearity using slope and area methods
- * Hint => Compare slopes and calculate triangle area.
+ * Input: Coordinates of three points A, B and C
+ * Output: Check whether the three points are collinear using slope and area methods
+ * Hint => Use slope formula and area of triangle formula.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class CollinearPoints {
 
-    static boolean checkSlope(double x1, double y1,
-                              double x2, double y2,
-                              double x3, double y3) {
+    // Method to check collinearity using the slope formula
+    static boolean checkUsingSlope(double x1, double y1,
+                                   double x2, double y2,
+                                   double x3, double y3) {
 
         double slopeAB = (y2 - y1) / (x2 - x1);
-        double slopeBC = (y3 - y2) / (x3 - x2);
         double slopeAC = (y3 - y1) / (x3 - x1);
 
-        return slopeAB == slopeBC && slopeBC == slopeAC;
+        // Compare slopes while handling vertical lines separately
+        if (x1 == x2 && x1 == x3) {
+            return true;
+        }
+
+        if (x1 == x2 || x1 == x3 || x2 == x3) {
+            return false;
+        }
+
+        return slopeAB == slopeAC;
     }
 
-    static boolean checkArea(double x1, double y1,
-                             double x2, double y2,
-                             double x3, double y3) {
+    // Method to check collinearity using the area of triangle
+    static boolean checkUsingArea(double x1, double y1,
+                                  double x2, double y2,
+                                  double x3, double y3) {
 
-        double area = 0.5 * Math.abs(
-                x1 * (y2 - y3) +
-                        x2 * (y3 - y1) +
-                        x3 * (y1 - y2)
-        );
+        double area = 0.5 * (x1 * (y2 - y3)
+                + x2 * (y3 - y1)
+                + x3 * (y1 - y2));
 
-        return area == 0;
+        return Math.abs(area) < 0.000001;
     }
 
     public static void main(String[] args) {
@@ -53,11 +61,11 @@ public class CollinearPoints {
         double x3 = sc.nextDouble();
         double y3 = sc.nextDouble();
 
-        System.out.println("Slope Method: " +
-                checkSlope(x1, y1, x2, y2, x3, y3));
+        boolean slopeResult = checkUsingSlope(x1, y1, x2, y2, x3, y3);
+        boolean areaResult = checkUsingArea(x1, y1, x2, y2, x3, y3);
 
-        System.out.println("Area Method: " +
-                checkArea(x1, y1, x2, y2, x3, y3));
+        System.out.println("\nUsing Slope Method: " + slopeResult);
+        System.out.println("Using Area Method: " + areaResult);
 
         sc.close();
     }

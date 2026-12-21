@@ -1,18 +1,17 @@
 package javaMethods.Level_3;
 
-import java.util.Scanner;
-
 /*
  * Question 5 - Special Number Checker
- * Input: An integer
- * Output: Prime, Neon, Spy, Automorphic and Buzz status
- * Hint => Use separate static methods.
+ * Input: An integer number
+ * Output: Prime, Neon, Spy, Automorphic and Buzz number checks
+ * Hint => Create separate static methods to check each special number.
  * Author: Aditi Prasanth
  * Date: 21/12/2026
  */
 
 public class SpecialNumberChecker {
 
+    // Method to check whether a number is prime
     static boolean isPrime(int number) {
 
         if (number <= 1) {
@@ -28,6 +27,7 @@ public class SpecialNumberChecker {
         return true;
     }
 
+    // Method to check whether a number is Neon
     static boolean isNeon(int number) {
 
         int square = number * number;
@@ -41,24 +41,26 @@ public class SpecialNumberChecker {
         return sum == number;
     }
 
+    // Method to check whether a number is Spy
     static boolean isSpy(int number) {
 
         int sum = 0;
         int product = 1;
+        int temp = number;
 
-        while (number > 0) {
-
-            int digit = number % 10;
+        while (temp > 0) {
+            int digit = temp % 10;
 
             sum += digit;
             product *= digit;
 
-            number /= 10;
+            temp /= 10;
         }
 
         return sum == product;
     }
 
+    // Method to check whether a number is Automorphic
     static boolean isAutomorphic(int number) {
 
         int square = number * number;
@@ -77,6 +79,7 @@ public class SpecialNumberChecker {
         return true;
     }
 
+    // Method to check whether a number is Buzz
     static boolean isBuzz(int number) {
 
         return number % 7 == 0 || number % 10 == 7;
@@ -84,17 +87,14 @@ public class SpecialNumberChecker {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        int number = 7;
 
-        System.out.print("Enter a number: ");
-        int number = sc.nextInt();
+        System.out.println("Number: " + number);
 
         System.out.println("Prime: " + isPrime(number));
         System.out.println("Neon: " + isNeon(number));
         System.out.println("Spy: " + isSpy(number));
         System.out.println("Automorphic: " + isAutomorphic(number));
         System.out.println("Buzz: " + isBuzz(number));
-
-        sc.close();
     }
 }
