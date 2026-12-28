@@ -1,5 +1,5 @@
 
-package javaClassAndObject.Level_1;
+package JavaClassAndObject.Level_1;
 
 /*
  * Question 1: Employee Details

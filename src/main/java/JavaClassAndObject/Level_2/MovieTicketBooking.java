@@ -1,4 +1,4 @@
-package javaClassAndObject.Level_2;
+package JavaClassAndObject.Level_2;
 
 /*
  * Question 4: Model a Movie Ticket Booking System

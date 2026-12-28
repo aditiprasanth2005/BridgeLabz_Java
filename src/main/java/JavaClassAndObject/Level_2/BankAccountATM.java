@@ -1,4 +1,4 @@
-package javaClassAndObject.Level_2;
+package JavaClassAndObject.Level_2;
 
 /*
  * Question 2: Simulate an ATM

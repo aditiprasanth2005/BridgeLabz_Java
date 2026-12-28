@@ -1,4 +1,4 @@
-package javaClassAndObject.Level_1;
+package JavaClassAndObject.Level_1;
 
 /*
  * Question 2: Compute Area of a Circle

@@ -1,4 +1,4 @@
-package javaClassAndObject.Level_1;
+package JavaClassAndObject.Level_1;
 
 /*
  * Question 4: Track Inventory of Items
