@@ -1,0 +1,24 @@
+@startuml
+
+object "alice : Customer" as alice {
+    customerName = "Alice"
+}
+
+object "apples : Product" as apples {
+    productName = "Apples"
+    price = 3
+    quantity = 2
+}
+
+object "milk : Product" as milk {
+    productName = "Milk"
+    price = 2
+    quantity = 1
+}
+
+object "generator : BillGenerator" as generator
+
+alice -- apples
+alice -- milk
+
+@enduml

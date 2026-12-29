@@ -1,0 +1,29 @@
+@startuml
+title E-Commerce Platform - Class Diagram
+
+class ECommerceCustomer {
+    - customerId : int
+    - name : String
+    - email : String
+    + placeOrder(order : CustomerOrder) : void
+}
+
+class CustomerOrder {
+    - orderId : int
+    - totalAmount : double
+    - status : String
+    + addProduct(product : ECommerceProduct) : void
+    + calculateTotal() : double
+}
+
+class ECommerceProduct {
+    - productId : int
+    - productName : String
+    - price : double
+    + getDetails() : void
+}
+
+ECommerceCustomer " 1 " -- " 0..* " CustomerOrder : places
+CustomerOrder " 1 " o-- " 1..* " ECommerceProduct : contains
+
+@enduml

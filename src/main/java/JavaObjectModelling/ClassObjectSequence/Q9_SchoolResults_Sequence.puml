@@ -1,0 +1,14 @@
+@startuml
+
+actor Student
+participant "student : Student" as S
+participant "calculator : GradeCalculator" as G
+
+Student -> S : requestGrade()
+S -> G : calculateAverage(S)
+G --> S : average = 87.5
+S -> G : calculateGrade(S)
+G --> S : grade = B
+S --> Student : displayResult(87.5, B)
+
+@enduml

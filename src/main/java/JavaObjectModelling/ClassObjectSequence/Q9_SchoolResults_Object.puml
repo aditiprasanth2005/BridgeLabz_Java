@@ -1,0 +1,22 @@
+@startuml
+
+object "john : Student" as john {
+    studentName = "John"
+}
+
+object "maths : Subject" as maths {
+    subjectName = "Maths"
+    marks = 90
+}
+
+object "science : Subject" as science {
+    subjectName = "Science"
+    marks = 85
+}
+
+object "calculator : GradeCalculator" as calculator
+
+john -- maths
+john -- science
+
+@enduml

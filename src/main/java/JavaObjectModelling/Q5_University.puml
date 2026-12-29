@@ -1,0 +1,23 @@
+@startuml
+
+class University {
+    - universityName : String
+    - departments : ArrayList<Department>
+    - faculties : ArrayList<Faculty>
+    + addDepartment(name : String) : void
+    + addFaculty(faculty : Faculty) : void
+    + closeUniversity() : void
+}
+
+class UniversityDepartment {
+    - departmentName : String
+}
+
+class Faculty {
+    - facultyName : String
+}
+
+University " 1 " *-- " 1..* " UniversityDepartment : owns
+University " 1 " o-- " 0..* " Faculty : aggregates
+
+@enduml

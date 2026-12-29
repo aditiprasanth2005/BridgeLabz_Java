@@ -1,0 +1,15 @@
+@startuml
+
+actor Customer
+participant "customer : Customer" as C
+participant "generator : BillGenerator" as G
+participant "products : Product" as P
+
+Customer -> C : purchaseProduct()
+Customer -> G : generateBill(C)
+G -> P : calculatePrice()
+P --> G : product total
+G -> G : calculate overall total
+G --> Customer : displayBill(total)
+
+@enduml

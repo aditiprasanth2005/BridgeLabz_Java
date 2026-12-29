@@ -1,0 +1,25 @@
+@startuml
+
+class Hospital {
+    - hospitalName : String
+    - doctors : ArrayList<Doctor>
+    - patients : ArrayList<Patient>
+    + addDoctor(doctor : Doctor) : void
+    + addPatient(patient : Patient) : void
+}
+
+class Doctor {
+    - doctorName : String
+    - specialization : String
+    + consult(patient : Patient) : void
+}
+
+class Patient {
+    - patientName : String
+}
+
+Hospital " 1 " -- " 0..* " Doctor : contains
+Hospital " 1 " -- " 0..* " Patient : registers
+Doctor " 0..* " -- " 0..* " Patient : consults
+
+@enduml

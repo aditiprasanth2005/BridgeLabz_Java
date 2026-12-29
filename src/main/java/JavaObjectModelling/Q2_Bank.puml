@@ -1,0 +1,24 @@
+@startuml
+
+class Bank {
+    - bankName : String
+    - customers : ArrayList<Customer>
+    + openAccount(customer : Customer) : void
+}
+
+class Customer {
+    - name : String
+    - accounts : ArrayList<BankAccount>
+    + viewBalance() : void
+}
+
+class BankAccount {
+    - accountNumber : int
+    - balance : double
+}
+
+Bank " 1 " -- " 0..* " Customer : associated with
+Customer " 1 " -- " 0..* " BankAccount : owns
+Bank " 1 " -- " 0..* " BankAccount : maintains
+
+@enduml

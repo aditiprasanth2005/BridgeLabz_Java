@@ -1,0 +1,24 @@
+@startuml
+
+class Customer {
+    - customerName : String
+    - products : ArrayList<Product>
+    + purchaseProduct(product : Product) : void
+}
+
+class Product {
+    - productName : String
+    - price : double
+    - quantity : double
+    + calculatePrice() : double
+}
+
+class BillGenerator {
+    + generateBill(customer : Customer) : double
+    + displayBill(customer : Customer) : void
+}
+
+Customer " 1 " *-- " 1..* " Product : purchases
+BillGenerator ..> Customer : generates bill for
+
+@enduml

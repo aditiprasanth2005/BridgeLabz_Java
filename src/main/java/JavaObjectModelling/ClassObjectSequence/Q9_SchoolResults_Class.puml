@@ -1,0 +1,22 @@
+@startuml
+
+class Student {
+    - studentName : String
+    - subjects : ArrayList<Subject>
+    + addSubject(subject : Subject) : void
+}
+
+class Subject {
+    - subjectName : String
+    - marks : int
+}
+
+class GradeCalculator {
+    + calculateAverage(student : Student) : double
+    + calculateGrade(student : Student) : String
+}
+
+Student " 1 " o-- " 1..* " Subject : has
+GradeCalculator ..> Student : calculates result
+
+@enduml

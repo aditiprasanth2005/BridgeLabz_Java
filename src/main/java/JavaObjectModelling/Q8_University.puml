@@ -1,0 +1,38 @@
+@startuml
+
+class University {
+    - universityName : String
+    - students : ArrayList<Student>
+    - professors : ArrayList<Professor>
+    - courses : ArrayList<Course>
+    + addStudent(student : Student) : void
+    + addProfessor(professor : Professor) : void
+    + addCourse(course : Course) : void
+}
+
+class Student {
+    - studentName : String
+    + enrollCourse(course : Course) : void
+}
+
+class Professor {
+    - professorName : String
+    + assignCourse(course : Course) : void
+}
+
+class Course {
+    - courseName : String
+    - students : ArrayList<Student>
+    - professor : Professor
+    + addStudent(student : Student) : void
+    + assignProfessor(professor : Professor) : void
+}
+
+University " 1 " o-- " 0..* " Student
+University " 1 " o-- " 0..* " Professor
+University " 1 " o-- " 0..* " Course
+
+Student " 0..* " -- " 0..* " Course : enrolls in
+Professor " 1 " -- " 0..* " Course : teaches
+
+@enduml
